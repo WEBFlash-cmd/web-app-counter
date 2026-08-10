@@ -30,8 +30,9 @@
     }
 
     #inc {
-        background: blue;
+        background: rgb(0, 0, 200);
         color: white;
+        font-weight: bold;
     }
 </style>
 
