@@ -21,4 +21,20 @@ class CounterController
 
         echo json_encode(["counter" => $user->counter, ["a" => true]]);
     }
+
+    public static function reset(): void
+    {
+        if (!isset($_SESSION["userId"])) {
+            header("Location: /login");
+            return;
+        }
+
+        Db::transaction(function () {
+            $user = User::findById($_SESSION["userId"], true);
+            $user->resetCounter();
+            $user->save();
+        });
+
+        header("Location: /");
+    }
 }
