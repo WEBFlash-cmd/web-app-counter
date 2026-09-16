@@ -5,6 +5,7 @@
     <form action="/logout" method="post">
         <button>Logout</button>
     </form>
+    <a href="/change-pass">Change Password</a>
 </div>
 
 <style>
