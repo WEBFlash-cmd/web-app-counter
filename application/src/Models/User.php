@@ -36,6 +36,13 @@ class User
         }
     }
 
+    public function changePassword(string $currentPassword, string $newPassword): void
+    {
+        $this->checkPassword($currentPassword);
+        $this->password = password_hash($newPassword, PASSWORD_DEFAULT);
+        $this->save();
+    }
+
     public static function create($login, $password): self
     {
         $user = new self(0, $login, password_hash($password, PASSWORD_DEFAULT), 0);
